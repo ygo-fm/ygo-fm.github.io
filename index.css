@@ -52,7 +52,6 @@ body {
 
 .cards-container {
     flex-grow: 1;
-    overflow: scroll;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     align-content: flex-start;

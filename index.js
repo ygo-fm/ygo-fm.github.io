@@ -47,7 +47,7 @@ const loadPlayerTo = ((element, name) => {
     const cardsSet = new Set();
     for (const deck of [deckData.deck, deckData.extra, deckData.side]) {
         if (!deck) continue;
-        for (const subdeck of [deck.one, deck.two, deck.three]) {
+        for (const subdeck of [deck.three, deck.two, deck.one]) {
             if (!subdeck) continue;
             for (const card of subdeck) {
                 if (cardsSet.has(card)) continue;
@@ -71,13 +71,13 @@ document.getElementById('load-players').addEventListener('click', async () => {
     if (v === null) v = window.prompt('Paste the thing from Discord');
     if (!v) return;
     try { /* YCS tool (new) */
-        const fields = v.trim().match(/^Table\s+(\d+)\s+(.+?)\s+-\s+.+?\s+vs\s+(.+?)\s+-\s+.+$/i);
+        const fields = v.trim().match(/^Table\s+(\d+)\s+(.+?)\s+-\s+.+?\s+[vV][sS]\s+(.+?)\s+-\s+.+$/i);
         if (!fields) throw 'Bad message (not new YCS format)';
         loadPlayerTo(document.querySelector('.player-container.blue'), fields[2].trim());
         loadPlayerTo(document.querySelector('.player-container.red'), fields[3].trim());
         document.getElementById('status2').innerText = `Table ${fields[1]} loaded`;
         return;
-    } catch (e) {}
+    } catch (e) { console.warn(e); }
     try { /* YCS tool */
         const fields = v.split('    ');
         if (fields.length !== 5) throw 'Bad message (not 5 fields, each separated by 4 spaces)';
@@ -85,7 +85,7 @@ document.getElementById('load-players').addEventListener('click', async () => {
         loadPlayerTo(document.querySelector('.player-container.red'), fields[3].trim());
         document.getElementById('status2').innerText = `Table ${fields[0].trim()} loaded`;
         return;
-    } catch (e) {}
+    } catch (e) { console.warn(e); }
     try { /* JLL tool */
         const fields = v.split('\t');
         if (fields.length < 6) throw 'Bad message (not >= 6 fields, each separated by tabs)';
@@ -93,7 +93,7 @@ document.getElementById('load-players').addEventListener('click', async () => {
         loadPlayerTo(document.querySelector('.player-container.red'), fields[5].trim());
         document.getElementById('status2').innerText = `Table ${fields[0].trim()} loaded`;
         return;
-    } catch (e) {}
+    } catch (e) { console.warn(e); }
     window.alert('Failed to load')
 });
 
