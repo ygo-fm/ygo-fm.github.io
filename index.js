@@ -70,20 +70,12 @@ document.getElementById('load-players').addEventListener('click', async () => {
     } catch (e) {}
     if (v === null) v = window.prompt('Paste the thing from Discord');
     if (!v) return;
-    try { /* YCS tool (new) */
-        const fields = v.trim().match(/^Table\s+(\d+)\s+(.+?)\s+-\s+.+?\s+[vV][sS]\s+(.+?)\s+-\s+.+$/i);
-        if (!fields) throw 'Bad message (not new YCS format)';
+    try { /* YCS tool */
+        const fields = v.trim().match(/^(?:Table\s+)?(\d+)\s+(.+?)(?:\s+-\s+| {4}).+?\s+[vV][sS]\s+(.+?)(?:\s+-\s+| {4}).+$/i);
+        if (!fields) throw 'Bad message (not YCS format)';
         loadPlayerTo(document.querySelector('.player-container.blue'), fields[2].trim());
         loadPlayerTo(document.querySelector('.player-container.red'), fields[3].trim());
         document.getElementById('status2').innerText = `Table ${fields[1]} loaded`;
-        return;
-    } catch (e) { console.warn(e); }
-    try { /* YCS tool */
-        const fields = v.split('    ');
-        if (fields.length !== 5) throw 'Bad message (not 5 fields, each separated by 4 spaces)';
-        loadPlayerTo(document.querySelector('.player-container.blue'), fields[1].trim());
-        loadPlayerTo(document.querySelector('.player-container.red'), fields[3].trim());
-        document.getElementById('status2').innerText = `Table ${fields[0].trim()} loaded`;
         return;
     } catch (e) { console.warn(e); }
     try { /* JLL tool */
