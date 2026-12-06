@@ -71,7 +71,7 @@ document.getElementById('load-players').addEventListener('click', async () => {
     if (v === null) v = window.prompt('Paste the thing from Discord');
     if (!v) return;
     try { /* YCS tool */
-        const fields = v.trim().match(/^(?:Table\s+)?(\d+)\s+(.+?)(?:\s+-\s+| {4}).+?\s+[vV][sS]\s+(.+?)(?:\s+-\s+| {4}).+$/i);
+        const fields = v.trim().match(/^(?:Table\s+)?(\d+)\s+(.+?)(?:\s+-\s+| {3,}).+?(?:\s+[vV][sS]\s+| {3,})(.+?)(?:\s+-\s+| {3,}).+$/i);
         if (!fields) throw 'Bad message (not YCS format)';
         loadPlayerTo(document.querySelector('.player-container.blue'), fields[2].trim());
         loadPlayerTo(document.querySelector('.player-container.red'), fields[3].trim());
